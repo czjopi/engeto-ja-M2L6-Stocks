@@ -63,6 +63,41 @@ public class Main {
         } catch (Exception e) {
             System.out.println("Error updating stock level: " + e.getMessage());
         }
+
+        // get stock level for "Smartphone"
+        String productName = "Smartphone";
+        try {
+            int stockLevel = getStockLevel(stockLevels, productList, productName);
+            System.out.printf("\nStock level for %s: %d units.\n", productName, stockLevel);
+        } catch (Exception e) {
+            System.out.println("Error retrieving stock level: " + e.getMessage());
+        }
+
+        // Attempt to get stock level for a non-existing product
+        productName = "Monitor";
+        try {
+            int stockLevel = getStockLevel(stockLevels, productList, productName);
+            System.out.printf("\nStock level for %s: %d units.\n", productName, stockLevel);
+        } catch (Exception e) {
+            System.out.println("Error retrieving stock level: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Get the stock level for a specific product.
+     *
+     * @param stockLevels array of stock levels
+     * @param productList list of product names
+     * @param productName name of the product
+     * @return stock level of the specified product
+     */
+    public static int getStockLevel(int[] stockLevels, List<String> productList, String productName) {
+        int index = productList.indexOf(productName);
+        if (index != -1) {
+            return stockLevels[index];
+        } else {
+            throw new IllegalArgumentException("Product not found: " + productName);
+        }
     }
 
     /**
