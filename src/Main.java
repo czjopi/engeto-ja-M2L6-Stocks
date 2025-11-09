@@ -1,0 +1,41 @@
+public class Main {
+    public static void main(String[] args) throws Exception {
+        // constant for index compensation
+        final int INDEX_COMPENSATION = 1;
+
+        // stockLevels array
+        int[] stockLevels = new int[5];
+        stockLevels[0] = 100;
+        stockLevels[1] = 150;
+        stockLevels[2] = 200;
+        stockLevels[3] = 250;
+        stockLevels[4] = 300;
+
+        // another way to initialize the array
+        // int[] stockLevels = {100, 150, 200, 250, 300};
+
+        // print stock levels
+        System.out.println("Stock Levels:");
+        for (int i = 0; i < stockLevels.length; i++) {
+            System.out.printf("Product %d has %d units in stock.\n", i + INDEX_COMPENSATION, stockLevels[i]);
+        }
+
+        // calculate and print the sum of stock levels
+        int totalStock = sumOfStock(stockLevels);
+        System.out.printf("Total stock across all products: %d units.\n", totalStock);
+    }
+
+    /**
+     * Calculate the sum of stock levels.
+     *
+     * @param stockLevels array of stock levels
+     * @return the total sum of stock levels
+     */
+    public static int sumOfStock(int[] stockLevels) {
+        int sum = 0;
+        for (int level : stockLevels) {
+            sum += level;
+        }
+        return sum;
+    }
+}
