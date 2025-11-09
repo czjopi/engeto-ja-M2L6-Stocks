@@ -47,6 +47,23 @@ public class Main {
         for (int i = 0; i < productList.size(); i++) {
             System.out.printf("Product %d: %s\n", i + INDEX_COMPENSATION, productList.get(i));
         }
+
+        findProduct(productList, "Tablet");
+        findProduct(productList, "Monitor");
+    }
+
+    /**
+     * Check if a product is in the product list.
+     *
+     * @param productList list of product names
+     * @param productName name of the product to find
+     */
+    private static void findProduct(List<String> productList, String productName) {
+        if (productList.contains(productName)) {
+            System.out.printf("\n%s is available in the product list.\n", productName);
+        } else {
+            System.out.printf("\n%s is not available in the product list.\n", productName);
+        }
     }
 
     /**
