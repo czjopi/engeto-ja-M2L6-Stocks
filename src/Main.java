@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) throws Exception {
         // constant for index compensation
@@ -23,6 +26,27 @@ public class Main {
         // calculate and print the sum of stock levels
         int totalStock = sumOfStock(stockLevels);
         System.out.printf("Total stock across all products: %d units.\n", totalStock);
+
+        // productList
+        List<String> productList = new ArrayList<>();
+        productList.add("Laptop");
+        productList.add("Smartphone");
+        productList.add("Tablet");
+        productList.add("Monitor");
+        productList.add("Keyboard");
+
+        // print product list
+        System.out.print("\nProduct List:\n");
+        for (int i = 0; i < productList.size(); i++) {
+            System.out.printf("Product %d: %s\n", i + INDEX_COMPENSATION, productList.get(i));
+        }
+
+        // remove "Monitor" from productList
+        productList.remove("Monitor");
+        System.out.print("\nAfter removing Monitor:\n");
+        for (int i = 0; i < productList.size(); i++) {
+            System.out.printf("Product %d: %s\n", i + INDEX_COMPENSATION, productList.get(i));
+        }
     }
 
     /**
