@@ -50,6 +50,19 @@ public class Main {
 
         findProduct(productList, "Tablet");
         findProduct(productList, "Monitor");
+
+        // update stock level for product at index 2 (3rd product)
+        int productIndex = 2;
+        int newStockLevel = 180;
+        System.out.printf("\nUpdating stock level for product %d:\n", productIndex + INDEX_COMPENSATION);
+        System.out.println("Previous stock level: " + stockLevels[productIndex]);
+        try {
+            updateStockLevel(stockLevels, productIndex, newStockLevel);
+            System.out.printf("Stock level for product %d updated to %d units.\n", productIndex + INDEX_COMPENSATION, newStockLevel);
+            System.out.println("New stock level: " + stockLevels[2]);
+        } catch (Exception e) {
+            System.out.println("Error updating stock level: " + e.getMessage());
+        }
     }
 
     /**
@@ -78,5 +91,21 @@ public class Main {
             sum += level;
         }
         return sum;
+    }
+
+    /**
+     * Update the stock level for a specific product.
+     *
+     * @param stockLevels   array of stock levels
+     * @param productIndex  index of the product in the stockLevels array
+     * @param newStockLevel new stock level to set
+     * @throws ArrayIndexOutOfBoundsException if the productIndex is invalid
+     */
+    public static void updateStockLevel(int[] stockLevels, int productIndex, int newStockLevel) {
+        if (productIndex >= 0 && productIndex < stockLevels.length) {
+            stockLevels[productIndex] = newStockLevel;
+        } else {
+            throw new ArrayIndexOutOfBoundsException("Invalid product index: " + productIndex);
+        }
     }
 }
